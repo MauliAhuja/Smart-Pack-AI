@@ -56,7 +56,7 @@ Frontend UI (app/frontend/index.html + app.js)
 | **LLM Review (Optional)** | Google Gemini (`google-generativeai`) | Turns ML rankings, SHAP drivers, and RAG citations into plain-English advice |
 | **Environment & Deps** | `python-dotenv`, `uv` / Python `.venv` | Manages API keys (`.env`) and isolated Python 3.12 dependencies |
 
-### Why & How Each Technology Is Used (Simple Explanation)
+### Why & How Each Technology Is Used
 
 * **HTML5, CSS3 & Vanilla JavaScript:** Used to build a fast, lightweight web interface with zero heavy framework overhead. It collects food and transport details from the user, calls the Flask API, and displays ranked packaging cards, charts, and saved reports.
 * **Flask & Flask-CORS:** Used as the backend web server because it is simple, fast, and connects directly to Python ML libraries. `Flask-CORS` allows the frontend to talk to the backend API safely on localhost.
