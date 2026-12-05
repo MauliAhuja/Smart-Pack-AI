@@ -8,9 +8,9 @@ from dotenv import load_dotenv
 
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
-# Use the local scikit-learn recommender by default. It needs no API key or network.
-from recommend import recommend, list_commodities, list_materials, get_commodity_info
-ENGINE = "local-tfidf-ml+constraints"
+# Use trained CatBoostRanker + RAG by default (falls back to TF-IDF if .cbm missing).
+from recommend import recommend, list_commodities, list_materials, get_commodity_info, METRICS_PATH
+ENGINE = "catboost-ranker+rag"
 
 app = Flask(__name__)
 CORS(app)
@@ -34,15 +34,25 @@ def validate_float(val, name, min_val=None, max_val=None):
 
 @app.route("/api/health", methods=["GET"])
 def health():
+    import json
     gemini_key_set = bool(os.getenv("GEMINI_API_KEY"))
+    metrics = None
+    if os.path.exists(METRICS_PATH):
+        try:
+            with open(METRICS_PATH, "r", encoding="utf-8") as f:
+                metrics = json.load(f)
+        except Exception:
+            metrics = None
     return jsonify({
         "status": "ok",
         "service": "Smart Pack AI",
-        "version": "3.0.0",
+        "version": "4.0.0",
         "engine": ENGINE,
         "ai_enabled": True,
-        "model": "scikit-learn TF-IDF + cosine similarity",
+        "model": "CatBoostRanker (YetiRank) + SHAP + Hybrid RAG",
+        "rag_enabled": True,
         "gemini_review_enabled": gemini_key_set,
+        "model_metrics": metrics,
     })
 
 

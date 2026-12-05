@@ -24,7 +24,11 @@ import pandas as pd
 # ---------------------------------------------------------------------------
 # Data loading (same CSVs as before — cached in memory)
 # ---------------------------------------------------------------------------
+from dotenv import load_dotenv
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(BASE_DIR, ".env"))
+
 DATA_DIR = os.path.join(BASE_DIR, "data")
 
 UNLIMITED = 1_000_000.0
@@ -60,7 +64,7 @@ materials_df, commodities_df = load_data()
 # Gemini setup — lazy initialisation so the app starts even without a key
 # ---------------------------------------------------------------------------
 _MODEL = None
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-1.5-flash")
 
 
 def _get_model():
@@ -90,6 +94,12 @@ def review_local_recommendation(result: dict, inputs: dict) -> dict:
     if not model or not candidates:
         return result
 
+    rag_context = result.get("rag_context", [])
+    rag_snippets = [
+        f"[{c.get('doc_title')} — {c.get('section')}]: {c.get('excerpt')}"
+        for c in rag_context
+    ]
+
     shortlist = [{
         "id": item.get("id"),
         "name": item.get("name"),
@@ -99,28 +109,31 @@ def review_local_recommendation(result: dict, inputs: dict) -> dict:
         "otr_range": item.get("otr_range"),
         "wvtr_range": item.get("wvtr_range"),
         "cost_tier": item.get("cost_tier"),
+        "shap_reasons": item.get("shap_reasons", []),
     } for item in candidates]
     prompt = f"""You are explaining a packaging recommendation to a non-technical user.
-The local model has already ranked the shortlist. Explain its first-ranked material; do not
+The local CatBoost ML ranker has already ranked the shortlist. Explain its first-ranked material; do not
 change the ranking or recommend a different candidate. selected_material_id must equal the
 ID of the first candidate in the supplied list.
 Return JSON with these fields:
 - selected_material_id: integer from the shortlist
 - recommendation: one simple sentence naming what you recommend
-- why_it_fits: two or three short sentences explaining why it fits this product and conditions
+- why_it_fits: two or three short sentences explaining why it fits this product and conditions, referencing the SHAP drivers and retrieved standards where relevant
 - tradeoff: one short sentence about a real drawback from the supplied data; if none is listed,
   say that the catalogue does not provide enough information to compare drawbacks
 - assumptions: one short sentence stating important missing information or assumptions
+- citations: array of 1 to 3 short strings naming the retrieved regulatory/engineering standards you used (e.g. "ASTM D3985 OTR", "FSSAI Simulant D2")
 
-Use everyday words. Explain any technical term you need to use. Refer only to supplied facts;
+Use everyday words. Explain any technical term you need to use. Refer only to supplied facts and retrieved standards;
 do not make up shelf-life, safety, performance, or cost claims. The match_pct is a relative
-ranking score, not a probability or guarantee. If the data does not support a claim, say so.
+ranking score, not a probability or guarantee.
 
 Product and conditions: {json.dumps(inputs, ensure_ascii=False)}
 Candidates: {json.dumps(shortlist, ensure_ascii=False)}
+Retrieved Standards (RAG Context): {json.dumps(rag_snippets, ensure_ascii=False)}
 """
     try:
-        response = model.generate_content(prompt)
+        response = model.generate_content(prompt, request_options={"timeout": 10})
         text = response.text.strip()
         if text.startswith("```"):
             text = re.sub(r"^```(?:json)?\s*", "", text)
@@ -137,8 +150,10 @@ Candidates: {json.dumps(shortlist, ensure_ascii=False)}
             "why_it_fits": str(review.get("why_it_fits", ""))[:1000],
             "tradeoff": str(review.get("tradeoff", ""))[:500],
             "assumptions": str(review.get("assumptions", ""))[:500],
+            "citations": [str(c)[:120] for c in (review.get("citations") or [])][:3],
         }
-        result["engine"] = "local-tfidf-ml+gemini-review"
+        base_eng = result.get("engine", "catboost-ranker+rag")
+        result["engine"] = f"{base_eng}+gemini"
     except Exception as exc:
         print(f"[Gemini review] unavailable: {exc}")
     return result

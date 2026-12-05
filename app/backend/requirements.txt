@@ -3,6 +3,7 @@ flask-cors
 pandas
 numpy
 scikit-learn
+catboost
 joblib
 gunicorn
 google-generativeai

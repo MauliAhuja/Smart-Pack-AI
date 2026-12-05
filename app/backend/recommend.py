@@ -8,6 +8,7 @@ ASTM F1383, ISO 15105-1, Robertson (2013), Han (2014).
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 from datetime import datetime, timezone
 from typing import Any, Optional
@@ -15,8 +16,95 @@ from typing import Any, Optional
 import numpy as np
 import pandas as pd
 
+from features import CATEGORICAL_FEATURES, FEATURE_COLUMNS, build_pair_features
+from rag_engine import retrieve_packaging_context
+
+try:
+    from catboost import CatBoostRanker, Pool
+except ImportError:
+    CatBoostRanker = None
+    Pool = None
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data")
+MODEL_PATH = os.path.join(BASE_DIR, "models", "smartpack_catboost.cbm")
+METRICS_PATH = os.path.join(BASE_DIR, "models", "metrics.json")
+
+_CB_MODEL = None
+
+
+def _get_catboost_model():
+    global _CB_MODEL
+    if _CB_MODEL is None and CatBoostRanker is not None and os.path.exists(MODEL_PATH):
+        m = CatBoostRanker()
+        m.load_model(MODEL_PATH)
+        _CB_MODEL = m
+    return _CB_MODEL
+
+
+_FEATURE_LABELS = {
+    "otr_fit_score": "Oxygen (OTR) barrier match",
+    "wvtr_fit_score": "Moisture (WVTR) barrier match",
+    "co2_fit_score": "CO2 permeability match",
+    "best_for_hits": "Food-category suitability",
+    "avoid_for_hits": "Incompatibility risk",
+    "fat_x_otr_mismatch": "Fat oxidation protection",
+    "resp_x_sealed_mismatch": "Respiration breathability fit",
+    "moisture_x_wvtr_mismatch": "Moisture retention/exclusion",
+    "light_uv_match": "Light & UV protection",
+    "puncture_margin": "Puncture resistance margin",
+    "eco_alignment": "Sustainability preference",
+    "cost_alignment": "Cost tier alignment",
+    "map_alignment": "MAP equipment compatibility",
+    "log_otr_mid": "Material oxygen permeability",
+    "log_wvtr_mid": "Material moisture permeability",
+    "sustainability_score": "Material sustainability score",
+}
+
+
+def catboost_rank_and_explain(
+    otr_req: tuple, wvtr_req: tuple, co2_req: tuple, inputs: dict, commodity: Optional[dict]
+) -> Optional[tuple[dict[int, float], dict[int, list[dict]]]]:
+    """Score all materials using trained CatBoostRanker and compute per-material SHAP drivers."""
+    model = _get_catboost_model()
+    if model is None or Pool is None:
+        return None
+
+    feat_rows = []
+    mat_ids = []
+    for _, row in materials_df.iterrows():
+        mat = row.to_dict()
+        mat_ids.append(int(mat["id"]))
+        feat_rows.append(build_pair_features(inputs, commodity, mat, otr_req, wvtr_req, co2_req))
+
+    df = pd.DataFrame(feat_rows)[FEATURE_COLUMNS]
+    pool = Pool(data=df, group_id=[0] * len(df), cat_features=CATEGORICAL_FEATURES)
+    raw_preds = model.predict(pool)
+
+    # Min-max scale raw ranking logits into 40..98 range for intuitive match_pct display
+    p_min, p_max = float(np.min(raw_preds)), float(np.max(raw_preds))
+    span = max(p_max - p_min, 1e-6)
+    scores = {mid: round(40.0 + 58.0 * ((float(p) - p_min) / span), 2) for mid, p in zip(mat_ids, raw_preds)}
+
+    # Native CatBoost SHAP values: shape (n_samples, n_features + 1), last column is base value
+    shap_vals = model.get_feature_importance(pool, type="ShapValues")
+    explanations: dict[int, list[dict]] = {}
+    for row_idx, mid in enumerate(mat_ids):
+        contribs = shap_vals[row_idx, :-1]
+        top_idx = np.argsort(np.abs(contribs))[::-1][:3]
+        reasons = []
+        for f_i in top_idx:
+            fname = FEATURE_COLUMNS[int(f_i)]
+            val = float(contribs[int(f_i)])
+            reasons.append({
+                "feature": fname,
+                "label": _FEATURE_LABELS.get(fname, fname.replace("_", " ").title()),
+                "impact": round(val, 3),
+                "direction": "positive" if val >= 0 else "negative",
+            })
+        explanations[mid] = reasons
+
+    return scores, explanations
 
 UNLIMITED = 1_000_000.0
 
@@ -699,18 +787,34 @@ def recommend(inputs: dict) -> dict:
         storage_type,
     )
 
-    ml_scores = ml_similarity_scores(otr_req, wvtr_req, inputs, commodity)
+    cb_res = catboost_rank_and_explain(otr_req, wvtr_req, co2_req, inputs, commodity)
+    if cb_res is not None:
+        cb_scores, shap_explanations = cb_res
+        used_catboost = True
+    else:
+        cb_scores, shap_explanations = {}, {}
+        ml_scores = ml_similarity_scores(otr_req, wvtr_req, inputs, commodity)
+        used_catboost = False
 
     scored = []
     for _, row in materials_df.iterrows():
         mat = row.to_dict()
+        mid = int(mat["id"])
         rule = score_material(mat, otr_req, wvtr_req, co2_req, inputs, commodity, mech)
-        ml = ml_scores.get(int(mat["id"]), rule)
-        blended = round(0.4 * rule + 0.6 * ml, 2)
+        if used_catboost:
+            blended = round(0.75 * cb_scores[mid] + 0.25 * rule, 2)
+        else:
+            ml = ml_scores.get(mid, rule)
+            blended = round(0.4 * rule + 0.6 * ml, 2)
         scored.append((blended, mat))
     scored.sort(key=lambda x: x[0], reverse=True)
 
-    recommendations = [fmt_material(s, m, mech, inputs, resp_class) for s, m in scored[:3]]
+    recommendations = []
+    for s, m in scored[:3]:
+        item = fmt_material(s, m, mech, inputs, resp_class)
+        if used_catboost:
+            item["shap_reasons"] = shap_explanations.get(int(m["id"]), [])
+        recommendations.append(item)
     eco_alts = []
     for s, m in scored:
         if str(m.get("biodegradable")).lower() == "yes" or str(m.get("recyclable")).lower() == "yes":
@@ -779,14 +883,32 @@ def recommend(inputs: dict) -> dict:
             "notes": commodity.get("notes"),
         }
 
+    top_mat_dict = scored[0][1] if scored else {}
+    rag_context = retrieve_packaging_context(inputs, top_mat_dict, top_k=3) if top_mat_dict else []
+
+    model_metrics = None
+    if os.path.exists(METRICS_PATH):
+        try:
+            with open(METRICS_PATH, "r", encoding="utf-8") as f:
+                model_metrics = json.load(f)
+        except Exception:
+            model_metrics = None
+
+    engine_name = "catboost-ranker+rag" if used_catboost else "local-tfidf-ml+rag"
+    explanation_text = (
+        "A trained CatBoostRanker (YetiRank) evaluated 45 food-packaging interaction features "
+        "with native SHAP explainability, and our RAG retriever fetched relevant FSSAI/ASTM/UC Davis standards."
+        if used_catboost else
+        "A local scikit-learn TF-IDF model compared the product details with each material's "
+        "best-use, description, and avoid-use text, combined with barrier-fit constraints and RAG standards."
+    )
+
     return {
         "success": True,
-        "engine": "local-tfidf-ml+constraints",
-        "ai_explanation": (
-            "A local scikit-learn TF-IDF model compared the product details with each material's "
-            "best-use, description, and avoid-use text, then combined that match with barrier-fit "
-            "and packaging constraints. No external AI service was called."
-        ),
+        "engine": engine_name,
+        "ai_explanation": explanation_text,
+        "model_metrics": model_metrics,
+        "rag_context": rag_context,
         "commodity_info": commodity_display,
         "recommendations": recommendations,
         "eco_alternatives": eco_alts,

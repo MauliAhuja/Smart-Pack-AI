@@ -1,0 +1,175 @@
+=== SLIDE ppt/slides/slide1.xml ===
+AI Based Intelligent Food Packaging Material Recommendation System for Food Commodities
+Under The Guidance of
+Guide Name 
+: 
+Dr. Deepak D J 
+Designation : Associate Professor
+Department of  AI&ML
+Department of Artificial Intelligence and Machine Learning
+{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}
+Student Name 
+USN
+Section 
+Group no 
+MAULI AHUJA
+1BY25AI133
+E
+5
+YERRAMILLI  GAYATHRI
+1BY25AI194
+E
+RITHVI
+ KS
+1BY25AI282
+E
+1BSOP308
+: Societal Project zero phase Presentation 
+Date
+: 25/9/26
+
+=== SLIDE ppt/slides/slide2.xml ===
+CONTENTS
+行业
+PPT
+模板
+http://www.1ppt.com/hangye/
+Introduction 
+Problem Identification
+Background / Need for the Project
+Existing System
+Proposed 
+Idea /Objectives
+Project plan/Next step
+Applications of the Project
+SDG goals mapped with the project 
+Dept of AI
+&
+ML
+
+=== SLIDE ppt/slides/slide3.xml ===
+Dept
+.
+ of AI
+&
+ML
+                              Introduction 
+Overview 
+& 
+Definition
+:
+The project is an AI-powered intelligent software platform designed to act as a smart decision-support tool. 
+Smart Pack AI 
+- 
+I
+s 
+an intelligent, 
+software driven 
+decision support system 
+designed to automate the selection of food packaging materials and technical specifications
+. 
+The Concept:
+ It bridges the gap between complex food science and everyday users by 
+acting as a smart digital advisor for packaging choices
+Core Functionality : 
+Instead of relying on manual calculations or expensive experts, users input basic food properties, and the AI instantly matches them with the safest, most efficient packaging solution
+.
+
+=== SLIDE ppt/slides/slide4.xml ===
+Dept
+.
+ of AI
+&
+ML
+Problem 
+Identification
+
+=== SLIDE ppt/slides/slide5.xml ===
+
+
+=== SLIDE ppt/slides/slide6.xml ===
+                            Existing 
+System
+                                      Current 
+Packaging Solutions & What They 
+Lack
+Global Packaging Manufacturers (e.g., Amcor, Sealed Air):
+What They Are:
+ Giants supplying bulk films and custom materials to large corporate brands.
+What They Lack:
+ They sell physical products to big companies; they do not offer an open digital software tool or guide for small producers.
+Traditional Packaging Suppliers:
+What They Are:
+ Local vendors who manufacture and sell standard plastic or laminate rolls.
+What They Lack:
+ They just supply what is ordered; they have no technical recommendation software to check food chemistry or respiration rates.
+Heavy Enterprise Software (e.g., SAP, 
+BatchMaster
+):
+What They Are:
+ Corporate tools used to track factory inventory, business data, and batches.
+What They Lack:
+ They focus purely on business records and tracking, lacking any automated intelligence for OTR, WVTR, or material barrier matching.
+
+=== SLIDE ppt/slides/slide7.xml ===
+Dept
+.
+ of AI
+&
+ML
+Objectives/Proposed Idea
+System 
+Overview (
+SmartPack
+ AI)
+                                                         What 
+We Are Building
+:
+An AI-powered intelligent packaging recommendation 
+web 
+application to assist farmers, startups, and food processors in selecting optimal packaging materials. 
+                                                              Input 
+Parameters Taken
+:
+Commodity type, moisture content, oil/fat content, pH, respiration rate, desired shelf life, storage temperature, relative humidity, transportation conditions, and storage type (ambient, chilled, or frozen). 
+                                                             Core 
+Processing & AI Engine
+:
+Uses an AI-based recommendation engine and a specialized packaging database to analyze food properties and match them with appropriate materials 
+(LDPE, HDPE, PET, metalized films, laminates, and biodegradable/breathable films). 
+                                                         Technical 
+Outputs Generated
+:
+Recommends Oxygen Transmission Rate (OTR), Water Vapor Transmission Rate (WVTR), film thickness, 
+sealability
+, mechanical strength, and Modified Atmosphere Packaging (MAP) gas compositions for fresh produce. 
+                                                              Additional 
+Key Features
+:
+Includes shelf-life prediction, sustainability/eco-friendly analysis, cost optimization, and QR-based traceability. 
+
+=== SLIDE ppt/slides/slide8.xml ===
+Dept
+.
+ of AI
+&
+ML
+Project plan/Next step
+
+=== SLIDE ppt/slides/slide9.xml ===
+Applications of the Project
+
+=== SLIDE ppt/slides/slide10.xml ===
+SDG goals mapped with the project 
+SDG 2 (Zero Hunger):
+By preventing post-harvest food waste, preserving food quality, and extending product shelf life. 
+SDG 9 (Industry, Innovation, and Infrastructure):
+By introducing digital, technology-driven solutions to small-scale food processing industries. 
+SDG 12 (Responsible Consumption and Production):
+By promoting sustainable, eco-friendly, and recyclable packaging choices to minimize environmental pollution
+
+=== SLIDE ppt/slides/slide11.xml ===
+Thank You
+style.visibility
+ppt_x
+ppt_y

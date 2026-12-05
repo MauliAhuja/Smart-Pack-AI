@@ -1,0 +1,625 @@
+266007692800BMS INSTITUTE OF TECHNOLOGY & MANAGEMENT
+
+(An Autonomous Institution affiliated to VTU, Belagavi)
+
+Yelahanka, Bengaluru
+
+DEPARTMENT OF ARTIFICIAL INTELLIGENCE & MACHINE LEARNING
+
+III SEMESTER – SOCIETAL PROJECT DIARY( 1BSOP308)
+
+2025 SCHEME
+
+For the
+
+Academic Year 2026-27
+
+AI & ML
+
+Project Title
+
+AI Based Intelligent Food Packaging Material Recommendation System for Food Commodities
+
+Cluster:2
+
+Section: E
+
+Guide Name
+
+Dr.Deepak D J
+
+Team/Batch
+
+5
+
+III SEMESTER – SOCIETAL PROJECT DIARY
+
+Project Work Record, Evaluation Rubrics and Review Sheets
+
+College / Institution
+
+BMSIT&M
+
+Academic Year
+
+2026-27
+
+Programme / Branch
+
+BE-AI&ML
+
+Semester/ Section
+
+III - E
+
+Course Title
+
+Societal Project
+
+Course Code
+
+1BSOP308
+
+Guide Name
+
+Dr.Deepak D J
+
+Team / Batch
+
+5
+
+Project Title
+
+AI Based Intelligent Food Packaging Material Recommendation System for Food Commodities
+
+STUDENT DETAILS:
+
+SL. NO.
+
+USN
+
+NAME OF THE STUDENT
+
+EMAIL ID
+
+MOBILE NUMBER
+
+1BY25AI133
+
+MAULI AHUJA
+
+25UG1BYAI293@BMSIT.IN
+
+8103122727
+
+1BY25AI194
+
+RITHVI K S
+
+25UG1BYAI030@BMSIT.IN
+
+9036056018
+
+1BY25AI282
+
+YERRAMILLI GAYATHRI
+
+25UG1BYAI227@BMSIT.IN
+
+6300603338
+
+Instructions:
+
+Each team should have a copy of the project diary.
+
+The team must report to their guide every week and update the progress of the project.
+
+Each team will maintain a record of their meetings in the Project diary.
+
+Each team must publish their work in a reputed conference / journal indexed in Scopus / Web of Science.
+
+Project report must be prepared using Word/LaTeX software.
+
+The Project reports and research paper should be checked through turnitin Plagiarism tool. (Must be less than 15%)
+
+PROJECT DIARY – WEEKLY / ACTIVITY LOG
+
+Record each significant project activity. The guide may verify progress, provide remarks, and sign periodically.
+
+Sl. No.
+
+Date / Week
+
+Activity / Work Completed
+
+Evidence / Output
+
+Learning / Outcome
+
+Guide Remarks & Signature
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+11
+
+12
+
+Suggested evidence: literature sources, problem statement, objectives, survey forms, photographs, datasets, calculations, simulation files, prototype/model/audit records, test results, presentation slides, and report drafts.
+
+III SEMESTER – SOCIETAL PROJECT-  REVIEW I
+
+Rubric aligned to the 40-mark evaluation sheet supplied by the Department.
+
+REVIEW I – DETAILED RUBRIC
+
+Performance levels: 4 = Excellent, 3 = Good, 2 = Satisfactory, 1 = Needs Improvement.
+
+Criterion / Weight
+
+4 – Excellent
+
+3 – Good
+
+2 – Satisfactory
+
+1 – Needs Improvement
+
+Literature Survey & Relevance to Present Context(12 marks)
+
+Comprehensive, current and relevant sources; clearly connects the topic to societal impact and sustainability; identifies a meaningful context/gap. (10-12)
+
+Good range of relevant sources; explains societal and sustainability relevance with minor gaps.
+
+(8-9)
+
+Limited sources or mainly descriptive survey; relevance to society/sustainability is partly established.
+
+(5-7)
+
+Very limited/inappropriate sources; weak or unclear connection to present Societal context.
+
+(3-4)
+
+Problem Identification & Societal Relevance(12 marks)
+
+Problem is precise, evidence-based and Societal significant; scope and affected stakeholders are clearly defined.
+
+. (10-12)
+
+Problems are clearly stated and Societal relevant; scope is mostly appropriate.
+
+(8-9)
+
+Problem is stated but lacks evidence, specificity or adequate Societal context.
+
+(5-7)
+
+Problem is vague, poorly defined or shows little Societal relevance.
+
+(3-4)
+
+Objectives(6 marks)
+
+Objectives are specific, measurable, achievable, relevant and clearly aligned with the identified problem.
+
+(5-6)
+
+Objectives are clear and relevant, with minor issues in measurability or alignment.
+
+(4)
+
+Objectives are partly clear but broad, difficult to measure or only partly aligned.
+
+(3)
+
+Objectives are unclear, unrealistic or not aligned with the problem.
+
+(2)
+
+Presentation, Viva & Communication Skills(10 marks)
+
+Clear, confident and well-structured presentation; accurate responses; effective use of visuals and technical/ Societal terminology.
+
+(9-10)
+
+Well-organized presentation; answers most questions accurately; communication is generally effective.
+
+(7-8)
+
+Basic presentation; responses are partially correct; organization or communication needs improvement.
+
+(5-6)
+
+Unclear/disorganized presentation; difficulty answering questions; weak communication.
+
+(3-4)
+
+III SEMESTER – SOCIETAL PROJECT– REVIEW II
+
+Rubric aligned to the 60-mark evaluation sheet supplied by the department.
+
+REVIEW II – DETAILED RUBRIC
+
+Performance levels: 4 = Excellent, 3 = Good, 2 = Satisfactory, 1 = Needs Improvement.
+
+Criterion / Weight
+
+4 – Excellent
+
+3 – Good
+
+2 – Satisfactory
+
+1 – Needs Improvement
+
+Engineering Approach & Technical Design(10 marks)
+
+Systematic engineering methodology; sound design decisions; appropriate tools, components, methods and constraints are addressed.
+
+(9-10)
+
+Logical engineering approach and technically appropriate design with minor gaps.
+
+(7-8)
+
+Basic approach/design is evident but lacks depth, justification or integration.
+
+(5-6)
+
+Approach is unclear, technically weak or not aligned with the problem.
+
+(3-4)
+
+Data Collection, Analysis & Validation(10 marks)
+
+Relevant and sufficient data; systematic analysis; results are interpreted correctly and validated using appropriate evidence.
+
+(9-10)
+
+Adequate data and analysis with reasonable interpretation and validation.
+
+(7-8)
+
+Limited data or basic analysis; validation is incomplete.
+
+(5-6)
+
+Insufficient/unreliable data; little analysis or no meaningful validation.
+
+(3-4)
+
+Implementation / Prototype / Model / Audit Outcome(15 marks)
+
+Functional and well-demonstrated outcome; implementation/model/audit directly addresses objectives with measurable evidence.
+
+(13-15)
+
+Working and relevant outcome; most objectives are addressed with supporting evidence.
+
+(10-12)
+
+Partially completed or functional outcome; evidence and objective coverage are limited.
+
+(7-9)
+
+Outcome is incomplete/non-functional or poorly connected to objectives.
+
+(5-6)
+
+Ethics(5 marks)
+
+Consistently demonstrates ethical practice, responsible data handling, safety, honesty and proper acknowledgement of sources.
+
+(5)
+
+Generally ethical and responsible; minor omissions in documentation or acknowledgement.
+
+(4)
+
+Some awareness of ethics/safety but practices are inconsistently demonstrated.
+
+(3)
+
+Ethical, safety, data-integrity or acknowledgement requirements are not adequately addressed.
+
+(2)
+
+Presentation, Viva & Communication Skills(5 marks)
+
+Concise, technically accurate and confident presentation; answers questions clearly and logically.
+
+(5)
+
+Clear presentation and generally accurate viva responses.
+
+(4)
+
+Adequate but uneven presentation; several responses require prompting or clarification.
+
+(3)
+
+Unclear presentation and difficulty explaining the project or answering questions.
+
+(2)
+
+Documentation & Technical Reporting(10 marks)
+
+Complete, well-structured and technically rigorous report with appropriate figures/tables, references, results and conclusions.
+
+(9-10)
+
+Complete and organized report with minor technical or formatting gaps.
+
+(7-8)
+
+Report is partially complete or lacks depth, evidence or consistency.
+
+(5-6)
+
+Incomplete, poorly organized or insufficiently technical report.
+
+(3-4)
+
+Societal Impact, Sustainability & Team Contribution(5 marks)
+
+Clearly demonstrates societal value, sustainability considerations and balanced, documented contribution by team members.
+
+(5)
+
+Good discussion of impact and sustainability; team participation is evident.
+
+(4)
+
+Basic discussion with limited evidence of sustainability or team contribution.
+
+(3)
+
+Impact/sustainability is unclear and team contribution is poorly demonstrated.
+
+(2)
+
+Declaration by the Student:
+
+We have read all the Instructions, and the Evaluation rubrics related to Project work Phase I and Project work Phase II. We will be meeting the Guide every week to update the progress of the project. We will adhere to all the submissions deadlines related to the project work.
+
+Name and signature of the students with the date:
+
+1.MAULI AHUJA
+
+2.RITHVI K S
+
+3.YERRAMILLI GAYATHRI
+
+Name and Signature of the Project guide with date: Dr.DEEPAK D J
+
+REVIEW I – MARK RECORD
+
+Review 1: Literature Survey, Problem Identification, Objectives and Presentation (40 marks)
+
+(Evaluated jointly by a committee comprising Guide and other designated members)
+
+USN
+
+Student Name
+
+Literature Survey & Context12
+
+Problem & Societal Relevance12
+
+Objectives6
+
+Presentation/Viva/
+
+Communication10
+
+Total40
+
+1BY25AI133
+
+MAULI AHUJA
+
+1BY25AI194
+
+RITHVI K S
+
+1BY25AI282
+
+YERRAMILLI GAYATHRI
+
+Committee remarks:
+
+Name & Signature:
+
+Guide: ____________________   Evaluator 1: ____________________
+
+Evaluator 2: ____________________   Evaluator 3: ____________________
+
+HoD Signature with date: ______________________________________
+
+REVIEW II – MARK RECORD
+
+Review 2: Design, Data collection, Implementation, Ethics, Presentation, Documentation, Team work (60 marks)
+
+(Evaluated jointly by a committee comprising Guide and other designated members)
+
+USN
+
+Student Name
+
+Engg. Approach & Design       10
+
+Data Collection
+
+Analysis& Validation10
+
+Implementation / Prototype / Model / Audit15
+
+Ethics5
+
+Presentation
+
+/Viva5
+
+Documentation & Reporting10
+
+Impact/
+
+Sustainability/
+
+Team work 5
+
+Total60
+
+1BY25AI133
+
+MAULI AHUJA
+
+1BY25AI194
+
+RITHVI K S
+
+1BY25AI282
+
+YERRAMILLI GAYATHRI
+
+Committee remarks:
+
+Name & Signature:
+
+Guide: ____________________   Evaluator 1: ____________________
+
+Evaluator 2: ____________________   Evaluator 3: ____________________
+
+HoD Signature with date: ______________________________________
+
+III SEMESTER – SOCIETAL PROJECT– CONSOLIDATED CIE MARKS
+
+The supplied evaluation sheet specifies Review I = 40 marks, Review II = 60 marks, total CIE = 100 marks, and consolidated CIE = 50 marks (after reducing)
+
+USN
+
+Student Name
+
+Review I + Review II(100)
+
+Consolidated CIE(50)
+
+Student Signature & Date
+
+1BY25AI133
+
+MAULI AHUJA
+
+1BY25AI194
+
+RITHVI K S
+
+1BY25AI282
+
+YERRAMILLI GAYATHRI
+
+Committee Members
+
+Name & Signature:
+
+Guide: ____________________   Evaluator 1: __________________
+
+Evaluator 2: ____________________   Evaluator 3: ____________________
+
+HoD Signature with date: ______________________________________
+
+
+[TABLE]:
+Project Title | AI Based Intelligent Food Packaging   Material Recommendation System for Food Commodities | Cluster: 2 | Section:   E
+Guide Name | Dr.Deepak  D J | Team/Batch | 5
+
+
+[TABLE]:
+College / Institution | BMSIT&M | Academic Year | 202 6 -27
+Programme  / Branch | BE- AI&ML | Semester /  Section | III  -  E
+Course Title | Societal  Project | Course Code | 1BSOP308
+Guide Name | Dr.Deepak  D J | Team / Batch | 5
+Project Title | AI Based Intelligent Food Packaging Material Recommendation System for Food Commodities
+
+
+[TABLE]:
+SL. NO. | USN | NAME OF THE STUDENT | EMAIL ID | MOBILE NUMBER
+ | 1BY25AI133 | MAULI AHUJA | 25UG1BYAI293@BMSIT.IN | 8103122727
+ | 1BY25AI194 | RITHVI K S | 25UG1BYAI030@BMSIT.IN | 9036056018
+ | 1BY25AI282 | YERRAMILLI GAYATHRI | 25UG1BYAI227@BMSIT.IN | 6300603338
+
+
+[TABLE]:
+Sl. No. | Date / Week | Activity / Work Completed | Evidence / Output | Learning / Outcome | Guide Remarks & Signature
+1 |  |  |  |  | 
+2 |  |  |  |  | 
+3 |  |  |  |  | 
+4 |  |  |  |  | 
+5 |  |  |  |  | 
+6 |  |  |  |  | 
+7 |  |  |  |  | 
+8 |  |  |  |  | 
+9 |  |  |  |  | 
+10 |  |  |  |  | 
+11 |  |  |  |  | 
+12 |  |  |  |  | 
+
+
+[TABLE]:
+Criterion / Weight | 4 – Excellent | 3 – Good | 2 – Satisfactory | 1 – Needs Improvement
+Literature Survey & Relevance to Present Context (12 marks) | Comprehensive, current and relevant sources; clearly connects the topic to societal impact and sustainability; identifies a meaningful context/gap.  (10-12) | Good range of relevant sources; explains societal and sustainability relevance with minor gaps. (8- 9 ) | Limited sources or mainly descriptive survey; relevance to society/sustainability is partly established. (5- 7 ) | Very limited/inappropriate sources; weak or unclear connection to present  Societal  context. (3- 4 )
+Problem Identification &  Societal   Relevance (12 marks) | Problem is precise, evidence-based and  Societal  significant; scope and affected stakeholders are clearly defined. . (10-12) | Problems are  clearly stated and  Societal  relevant; scope is mostly appropriate. (8-9) | Problem is stated but lacks evidence, specificity or adequate  Societal  context. (5-7) | Problem is vague, poorly defined or shows little  Societal  relevance. ( 3-4 )
+Objectives (6 marks) | Objectives are specific, measurable, achievable, relevant and clearly aligned with the identified problem. (5-6) | Objectives are clear and relevant, with minor issues in measurability or alignment. ( 4) | Objectives are partly clear but broad, difficult to measure or only partly aligned. ( 3 ) | Objectives are unclear, unrealistic or not aligned with the problem. ( 2)
+Presentation, Viva & Communication Skills (10 marks) | Clear, confident and well-structured presentation; accurate responses; effective use of visuals and technical/   Societal  terminology. (9-10) | Well-organized presentation; answers most questions accurately; communication is generally effective. (7-8) | Basic presentation; responses are partially correct; organization or communication needs improvement. (5-6) | Unclear/disorganized presentation; difficulty answering questions; weak communication. (3-4)
+
+
+[TABLE]:
+Criterion / Weight | 4 – Excellent | 3 – Good | 2 – Satisfactory | 1 – Needs Improvement
+Engineering Approach & Technical Design (10 marks) | Systematic engineering methodology; sound design decisions; appropriate tools, components, methods and constraints are addressed. (9-10) | Logical engineering approach and technically appropriate design with minor gaps. (7-8) | Basic approach/design is evident but lacks depth, justification or integration. (5-6) | Approach is unclear, technically weak or not aligned with the problem. (3-4)
+Data Collection, Analysis & Validation (10 marks) | Relevant and sufficient data; systematic analysis; results are interpreted correctly and validated using appropriate evidence. (9-10) | Adequate data and analysis with reasonable interpretation and validation. (7-8) | Limited data or basic analysis; validation is incomplete. (5-6) | Insufficient/unreliable data; little analysis or no meaningful validation. (3-4)
+Implementation / Prototype / Model / Audit Outcome (15 marks) | Functional and well-demonstrated outcome; implementation/model/audit directly addresses objectives with measurable evidence. (13-15) | Working and relevant outcome; most objectives are addressed with supporting evidence. (10-12) | Partially completed or functional outcome; evidence and objective coverage are limited. (7-9) | Outcome is incomplete/non-functional or poorly connected to objectives. (5-6)
+Ethics (5 marks) | Consistently demonstrates ethical practice, responsible data handling, safety, honesty and proper acknowledgement of sources. (5) | Generally ethical and responsible; minor omissions in documentation or acknowledgement. (4) | Some awareness of ethics/safety but practices are inconsistently demonstrated. (3) | Ethical, safety, data-integrity or acknowledgement requirements are not adequately addressed. (2)
+Presentation, Viva & Communication Skills (5 marks) | Concise, technically accurate and confident presentation; answers questions clearly and logically. (5) | Clear presentation and generally accurate viva responses. (4) | Adequate but uneven presentation; several responses require prompting or clarification. (3) | Unclear presentation and difficulty explaining the project or answering questions. (2)
+Documentation & Technical  Reporting (10 marks) | Complete, well-structured and technically rigorous  report with appropriate figures/tables, references, results and conclusions. (9-10) | Complete and organized report  with minor technical or formatting gaps. (7-8) | Report is partially  complete or lacks depth, evidence or consistency. (5-6) | Incomplete, poorly organized or  insufficiently technical report. (3-4)
+Societal Impact, Sustainability & Team Contribution (5 marks) | Clearly demonstrates societal value, sustainability considerations and balanced, documented contribution by team members. (5) | Good discussion of impact and sustainability; team participation is evident. (4) | Basic discussion with limited evidence of sustainability or team contribution. (3) | Impact/sustainability is unclear and team contribution is poorly demonstrated. (2)
+
+
+[TABLE]:
+(Evaluated jointly by a committee comprising Guide and other designated members)
+USN | Student Name | Literature Survey & Context 12 | Problem &  Societal  Relevance 12 | Objectives 6 | Presentation/Viva/ Communication 10 | Total 40
+1BY25AI133 | MAULI AHUJA |  |  |  |  | 
+1 BY25A I194 | RITHVI K S |  |  |  |  | 
+1BY25AI282 | YERRAMILLI GAYATHRI |  |  |  |  | 
+
+
+[TABLE]:
+(Evaluated jointly by a committee comprising Guide and other designated members)
+USN | Student Name | Engg . Approach & Design         10 | Data  Collection Analysis& Validatio n 10 | Implementation / Prototype / Model / Audit 15 | Ethics 5 | Presentation /Viva 5 | Documentation & Reporting 10 | Impact/ Sustainability/ Team  work  5 | Total 60
+1BY25AI133 | MAULI AHUJA |  |  |  |  |  |  |  | 
+1BY25AI194 | RITHVI K S |  |  |  |  |  |  |  | 
+1BY25AI282 | YERRAMILLI GAYATHRI |  |  |  |  |  |  |  | 
+
+
+[TABLE]:
+USN | Student Name | Review I + Review II (100) | Consolidated CIE (50) | Student Signature & Date
+1BY25AI133 | MAULI AHUJA |  |  | 
+1BY25AI194 | RITHVI K S |  |  | 
+1BY25AI282 | YERRAMILLI GAYATHRI |  |  | 

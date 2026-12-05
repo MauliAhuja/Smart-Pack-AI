@@ -1,0 +1,10 @@
+{
+  "model": "CatBoostRanker (YetiRank)",
+  "train_rows": 7680,
+  "test_rows": 1920,
+  "unseen_test_commodities": 20,
+  "catboost_ndcg_at_3": 1.0,
+  "tfidf_baseline_ndcg_at_3": 0.842,
+  "top1_within_1_grade_accuracy": 1.0,
+  "feature_count": 45
+}

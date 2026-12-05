@@ -331,13 +331,28 @@ function renderAIExplanation(data) {
 
   const engine = data.engine || "unknown";
   const geminiReview = data.gemini_review;
-  let explanation = "We compared your product and travel details with the available packaging choices. Here is the closest fit we found.";
+  const topRec = data.recommendations?.[0];
+  const shapReasons = (topRec?.shap_reasons || [])
+    .map(r => `${r.label} (${r.impact >= 0 ? "+" : ""}${r.impact})`)
+    .join(", ");
+  const ragSources = (data.rag_context || [])
+    .map(c => `${c.section} (${c.doc_title})`)
+    .join(" | ");
+
+  let explanation = data.ai_explanation || "We compared your product and travel details with the available packaging choices.";
   if (geminiReview) {
     explanation = [
       geminiReview.recommendation && `What we suggest: ${geminiReview.recommendation}`,
       geminiReview.why_it_fits && `Why it may suit your product: ${geminiReview.why_it_fits}`,
       geminiReview.tradeoff && `Things to consider: ${geminiReview.tradeoff}`,
       geminiReview.assumptions && `What we don’t know yet: ${geminiReview.assumptions}`,
+      geminiReview.citations?.length && `Cited Standards: ${geminiReview.citations.join(", ")}`,
+    ].filter(Boolean).join("\n\n");
+  } else {
+    explanation = [
+      explanation,
+      shapReasons && `Top CatBoost SHAP Drivers: ${shapReasons}`,
+      ragSources && `Retrieved Standards (RAG): ${ragSources}`,
     ].filter(Boolean).join("\n\n");
   }
 
@@ -349,7 +364,13 @@ function renderAIExplanation(data) {
     panel.style.display = "block";
   }
 
-  if (engine.includes("gemini")) {
+  if (engine.includes("catboost") && engine.includes("gemini")) {
+    tagEl.textContent = "CatBoost + RAG + Gemini";
+    tagEl.className = "tag eco";
+  } else if (engine.includes("catboost")) {
+    tagEl.textContent = "CatBoost ML + RAG";
+    tagEl.className = "tag eco";
+  } else if (engine.includes("gemini")) {
     tagEl.textContent = "Explained with Gemini";
     tagEl.className = "tag eco";
   } else if (engine.includes("local-tfidf")) {

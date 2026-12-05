@@ -1,0 +1,513 @@
+
+--- PAGE 1 ---
+SMART PACK AI
+Software Project Report
+What it does, how its AI works, and what can come next
+A detailed guide in simple words
+Project version 3.0 | Report date: 25 November 2026
+This report explains the software in the project repository. It separates working features from estimates, optional services, and
+future ideas.
+Main idea Smart Pack AI helps a food business compare packaging choices for a product and its storage and travel
+conditions. A small local machine-learning ranker finds candidates. When configured, Gemini explains the leading choice in
+plain language.
+Project at a glance
+Current implementation
+Purpose
+Suggest and explain possible food packaging choices.
+Local AI
+Scikit-learn text matching, material-property similarity, and packaging checks.
+Optional cloud AI
+Gemini can explain the first-ranked choice. It does not rank the materials in the active flow.
+Data
+53 product records and 20 packaging-material records in CSV files.
+Storage
+CSV files on the backend; saved plans and custom lists in one browser's local storage.
+Status
+A working prototype with useful estimates; not a certified pack design or tested shelf-life system.
+1
+
+--- PAGE 2 ---
+How to use this report
+The report starts with the purpose, follows a recommendation from the user's screen through the AI and back, then explains
+every feature, the data, technical choices, limits, and future improvements.
+ •  1. Purpose, objectives, and current outcome
+ •  2. How one recommendation moves through the system
+ •  3. The local AI ranker and optional Gemini explanation
+ •  4. Data and model training
+ •  5. Every screen and feature
+ •  6. Technical parts, APIs, and formulas
+ •  7. Strengths, limits, and safe use
+ •  8. Future scope and glossary
+ 
+Reading note OTR, WVTR, and MAP are explained in the glossary. Numbers shown by the software are planning estimates
+and should be checked with packaging tests before production decisions.
+1. What the software is about
+Food needs different protection at different points in its life. Fresh vegetables may need air to move through a pack. Dry snacks
+may need protection from air, moisture, and light. Food may also be chilled, frozen, carried by road or sea, and packed at
+different costs.
+Smart Pack AI brings product details, packaging choices, storage conditions, travel needs, and basic cost estimates into one
+web application. It gives a ranked list of possible materials, shows why a material may fit, and gathers related planning tools in
+one place.
+The software helps a person start a packaging decision and compare choices. It does not replace a packaging engineer,
+food-safety check, supplier data, or tests on the actual product and pack.
+Main objectives
+ •  Make it easier to find packaging choices without manually scanning a long material list.
+ •  Consider food properties together with storage, travel, cost, gas-filling equipment, and environmental preference.
+ •  Explain the recommendation in language a non-specialist can follow.
+ •  Bring freshness, packaging cost, material details, storage tips, greener options, and batch records together.
+ •  Keep a basic recommendation available when Gemini is not set up or the backend cannot be reached.
+ 
+Current outcome
+The repository contains a web interface, a Flask service, two CSV catalogues, a local text-and-property ranker, optional Gemini
+review, and browser-based tools. The source code is on the project's GitHub main branch. This means the code is in source
+control; it does not by itself mean the app is hosted as a public production website.
+2
+
+--- PAGE 3 ---
+2. How a recommendation is made
+The active recommendation path works in these steps:
+ •  The user enters a product and confirms product details, storage, freshness goal, travel, quantity, and optional cost, green, or
+ gas-fill preferences.
+•  The browser sends those values as JSON to the local Flask address /api/recommend.
+ •  The API checks number ranges and storage/travel choices, then passes the request to the local recommender.
+ •  The recommender looks up the product in the CSV, estimates useful packaging-property ranges, and scores each packaging
+ material.
+•  It combines text-and-property similarity with a separate packaging rule score, ranks the materials, and keeps three main
+ options plus up to three greener alternatives.
+•  It prepares related outputs: pack thickness and layers, gas mix, freshness and cost estimates, sustainability score, storage
+ notes, and a batch code.
+•  If a Gemini key is configured, Gemini receives the conditions and ranked shortlist and explains the first choice. A code check
+ rejects an answer that tries to select a different material.
+•  The browser shows the result and saves a short summary locally. If the backend request fails, a smaller browser rule scorer
+ is used instead.
+Key distinction The local software makes the ranked list. Gemini can add a human-friendly explanation. Gemini does not
+choose or reorder materials in the current active request path.
+3. The AI in simple words
+3.1 Local machine learning
+The local AI uses scikit-learn. It compares words in the product description with words about each packaging material. It also
+compares the material's air and moisture ranges with ranges estimated for the product. This runs on the Flask computer and
+needs no Gemini key.
+How text matching works
+ •  For each material, the software builds a helpful-use description from its name, type, best uses, general description, and
+ light-barrier details. It keeps the material's avoid-use notes separate.
+•  For the product, it builds a search description from the product name, category, subcategory, notes, breathing speed,
+ storage, water, fat, acidity, and selected preferences when those details exist.
+•  TF-IDF gives more weight to words that help separate one catalogue entry from another, and less weight to common words.
+ It considers single words and pairs of neighboring words.
+•  Cosine similarity compares two word patterns. In simple terms, descriptions with more useful words in common receive a
+ stronger match.
+•  The system lowers a material's text score when the product also resembles that material's avoid-use description.
+ How numeric matching works
+The system compares needed oxygen and moisture ranges with the ranges listed for each material. It uses a logarithmic scale
+so very large values do not dominate small ones, standardizes those values, then compares each material with the target.
+Carbon-dioxide range overlap is checked in the separate rule score rather than in this numeric similarity part.
+How the scores are joined
+ Part
+What it checks
+Weight
+Similarity score
+Words plus oxygen/moisture numeric similarity.
+60%
+Rule score
+Property-range overlap, cost, greener choice, gas equipment, sealing, fat, and handling.
+40%
+Within similarity
+Text fit compared with numeric oxygen/moisture fit.
+70% text + 30%
+numeric
+The final local score is 60% similarity and 40% rule score. The materials are sorted by this score, and the first three are returned.
+3
+
+--- PAGE 4 ---
+What the fit score means
+A fit score is a relative ranking number made from the current catalogue and formulas. It is not a probability, safety promise, or
+proof that a pack will meet its freshness goal. A higher score only means the software ranked that option higher for those inputs.
+3.2 Gemini's role
+Gemini is Google's hosted language AI. This project uses the Google Generative AI Python library. When GEMINI_API_KEY is
+configured on the backend, Flask asks Gemini to explain the already-ranked first choice. The code's default model name is
+gemini-3.5-flash; GEMINI_MODEL can change that setting.
+ •  Gemini receives the product conditions and the shortlisted materials' names, scores, suitable/unsuitable uses, air and
+ moisture ranges, and cost groups.
+•  The prompt asks for four items in JSON: what is suggested, why it may fit, one trade-off, and what is not known.
+ •  It tells Gemini to use everyday words, use only the supplied facts, avoid invented safety/performance/shelf-life/cost claims,
+ and treat the score as a ranking rather than a guarantee.
+•  The answer must name the first material's ID. The code checks that ID before displaying the explanation.
+ •  A low generation temperature is set to make the wording steadier, and a JSON response is requested so the app can place
+ each part in the right place.
+Gemini is optional. If the key is missing, the library is unavailable, the call fails, or the reply cannot be read, the local shortlist still
+returns. The screen then shows a simple application-written explanation instead of a Gemini-written one.
+Active code and older code
+The active Flask route imports recommend() from app/backend/recommend.py. It may then call review_local_recommendation()
+from app/backend/ai_engine.py. That same file contains an older full-Gemini recommendation function, but the active Flask
+route does not call it. This report explains the live request path, not unused code left in the project.
+4. Data and model training
+Data in the project
+ Dataset
+Size
+Examples of information
+Food catalogue
+53 rows
+Name, food group, water, fat, acidity, breathing speed, usual storage, temperature, humidity, and freshness
+where available.
+Packaging catalogue
+20 rows
+Material/type, air and moisture ranges, thickness, cost group, recycling/composting, gas-fill and heat-seal
+support, good and unsuitable uses.
+Both catalogues are CSV files. Pandas reads them; the backend cleans packaging measurements into numbers when it starts.
+The API returns food and material lists to fill the interface.
+The recommendation source file names USDA FoodData Central, FAO post-harvest guidance, ASTM and ISO test standards,
+Robertson (2013), and Han (2014) as background. The CSV files do not cite a source for every row or show a full update date
+for every value, so the application cannot trace each number back to its source.
+Was a model trained?
+ Short answer There is no supervised training run or saved trained model in this project.
+For each request, TF-IDF makes a word list and word weights from the catalogue descriptions plus the current product query.
+The numeric scaler is also fitted to the current material measurements plus the target. This is a real machine-learning
+comparison, but it is not a model trained on thousands of known packaging outcomes.
+The software does not learn whether earlier recommendations worked. It does not use saved browser history to improve its
+ranking. There is no model file, labeled trial dataset, training/test split, or accuracy measure in the current project. Editing
+catalogue text or measurements changes comparisons; saving more recommendations does not teach the ranker.
+Gemini is different: Google trained its general language model before this app calls it. This project does not train or fine-tune
+Gemini. It sends a focused prompt at request time and receives an explanation.
+4
+
+--- PAGE 5 ---
+Where the data lives
+ •  The starter food and material records live in CSV files on the backend computer.
+ •  Custom foods, custom materials, and saved plans live in the current browser's local storage, not in a shared server
+ database. Clearing browser data can remove them.
+•  The backend ranker reads its CSV catalogues. It does not currently load browser-added custom materials into its scoring
+ data, so a custom material visible in the browser may not be ranked by the backend.
+•  The browser keeps up to 50 short recommendation summaries. They are not shared across devices.
+ 
+5. Every feature and why it is used
+5.1 Overview dashboard
+The overview gives links to tools, starter food choices, recent saved recommendations, and a short explanation of packaging. Its
+purpose is to let a user start quickly.
+Some headline numbers are demonstrations, not measured business results. The plan count has a minimum display of 12; the
+waste estimate is set to 0.35 tonnes per displayed plan count. The freshness and eco figures are not calculated from validated
+company-wide measurements. Replace them with real, labeled values before using them for business reporting.
+5.2 Recommendation form and live preview
+The form asks for product, food traits, storage type, freshness goal, optional exact temperature and air humidity, travel type and
+time, batch size, cost preference, recycling/composting preference, and available gas-filling equipment. These describe what the
+pack should handle.
+Choosing a known food can fill in catalogue values. The live pack preview changes with product, storage, travel, goal, and
+preferences. Its progress line is a visual guide to whether product, storage, and travel details are present; it does not add
+another scoring model. A short progress screen appears while the recommendation is being prepared.
+5.3 Ranked choices and Gemini explanation
+The results show the leading choice, up to two more materials, a relative fit score, possible uses and warnings, and whether the
+material is recyclable, compostable, heat sealed, or gas-fill ready. Tabs group the explanation, technical details, estimates,
+environmental score, storage advice, and batch code. The Download report button exports a JSON data file; Print plan opens
+the browser's print view. If Gemini works, a separate explanation shows the suggestion, reasons, trade-off, and unknowns. This
+makes the ranking easier to inspect.
+5.4 Food needs and pack protection
+A product summary shows water, fat/oil, acidity, and how quickly the food uses oxygen. A protection panel shows estimated air,
+moisture, and carbon-dioxide ranges, thickness, and handling strength. These figures help screen and compare supplier
+material data. They are produced from the software's catalogue and rules, not a laboratory test.
+5.5 Pack layers and gas mix
+The suggested structure describes a pack form and possible layers such as an outer layer, barrier layer, and seal layer. The gas
+chart shows suggested shares of oxygen, carbon dioxide, and nitrogen. This makes a possible design easier to picture. The gas
+mix uses preset product/storage/breathing-speed rules and needs product-specific testing before use.
+5.6 Freshness and cost estimates
+The freshness chart compares no pack, basic packaging, the suggested pack, and gas-filled packaging. The backend uses a
+product-table value when available and applies fixed adjustments for packaging match, compatible gas filling, temperature
+difference, and travel longer than 48 hours. These are planning estimates, not results of a shelf-life experiment.
+Cost comparisons use fixed low/medium/high Indian rupee rates per square metre, an assumed film area based on batch size,
+and a thickness adjustment. They omit printing, conversion, sealing, shipping, tax, and current supplier quotations. They are not
+purchase quotes.
+5
+
+--- PAGE 6 ---
+5.7 Greener options
+The environmental score gives points for recycling and composting labels and adjusts for some material categories. It can show
+other recyclable or compostable choices. It is not a full life-cycle study: it does not measure energy, transport, local collection,
+actual recycling, or food loss.
+5.8 Storage and shipping tips
+The storage area shows suggested temperature, air humidity, light advice, travel time, freshness estimate, and notes such as
+maintaining a cold chain. Known product details are used where present; otherwise general storage defaults apply.
+5.9 Batch code and QR
+The backend creates an SPA code from product, selected material, time, and packaging range using a short SHA-256 digest. A
+QR image contains a lookup code. This is a label for finding a plan, not proof that a shipment passed inspection.
+The browser asks public qrserver.com for the QR image. The text sent includes the code, product name, material short name,
+and issue time. For private or regulated use, generate the image locally or use an approved service and explain what data
+leaves the browser.
+5.10 Saved plans and past comparisons
+History stores short summaries in the browser, lets the user search and rerun, and compares selected summaries. It is useful in
+one browser but is not a shared audit trail. Rerun uses product and storage; it does not restore every original form value exactly.
+5.11 Material comparison
+The comparison page puts up to three materials in a table and compares type, air/moisture/carbon-dioxide ranges, thickness,
+gas-fill support, heat sealing, composting, recycling, cost, good uses, and warnings. It helps users see trade-offs together.
+5.12 Pack calculator
+The calculator asks for pack shape, dimensions, film thickness, pack weight, and batch size. It estimates number of packs, film
+area, film weight, and low/middle/high cost. It adds a simple 10% or 15% material allowance and assumes film density of 920
+kg/m³. Actual drawings, trim loss, material density, and supplier rates will change the result.
+5.13 Batch check
+A user enters or pastes a batch code; the screen searches browser history and the current result, then shows any matching
+product, material, thickness, storage, and date. It does not contact a central traceability database, confirm a physical lot, or verify
+a digital signature. It is a local plan lookup, not a safety certificate.
+5.14 Product and material lists
+Users can search and view product/material lists, add a product or material, and edit material details. The custom-material form
+collects air and moisture ranges, thickness, gas-fill compatibility, heat sealing, recycling, composting, and cost. It does not ask
+for carbon-dioxide range, so the front end gives a new material a fixed default for that value. A custom food gets a fixed chilled
+freshness default. These make the prototype easier to adapt for a demonstration. Custom rows stay in one browser and are not
+automatically included in backend ranking data.
+5.15 Company choice and help
+The company selector changes the company label and groups local history under that name. It does not create accounts,
+permissions, or separate company databases. The help screen explains why packaging choices matter and lists common
+material test standards; the software does not run those tests.
+6
+
+--- PAGE 7 ---
+6. Technical parts and why they are used
+ Technology
+Where
+Why
+HTML
+app/frontend/index.html
+Builds the screens, forms, tables, dialogs, result panels, and labels.
+CSS
+app/frontend/styles.css
+Controls layout, colors, responsive pages, animation, focus states, and printing.
+JavaScript
+app/frontend/app.js
+Handles navigation, forms, API requests, charts, local history, calculators, and the live
+preview.
+Browser local storage
+Front end
+Keeps company choice, custom lists, and recent plans in one browser.
+Python and Flask
+app/backend/app.py
+Provides the API, checks inputs, loads data, and returns recommendations.
+Pandas and NumPy
+Backend
+Read CSV records, clean them, and prepare numeric values for comparisons.
+scikit-learn
+app/backend/recommend.py
+Creates TF-IDF vectors, scales barrier values, and compares them with cosine
+similarity.
+Gemini API and Python
+library
+app/backend/ai_engine.py
+Optionally turns a fixed local shortlist into a plain-language explanation.
+python-dotenv
+Backend setup
+Reads API key and model settings from environment configuration.
+Flask-CORS
+Backend
+Lets the browser page call the local API from its own local web address.
+CSV
+app/backend/data
+Provides simple, readable product and packaging catalogues.
+SVG and browser charts
+Front end
+Draw gas shares, sustainability ring, score bars, and pack artwork in the browser.
+API addresses
+ Address
+Purpose
+GET /api/health
+Reports service status and whether a Gemini key is set.
+POST /api/recommend
+Checks inputs, ranks materials locally, adds estimates, and may ask Gemini for an explanation.
+GET /api/commodities
+Returns food records and can filter by name.
+GET /api/commodity/<name>
+Returns one known food's details.
+GET /api/materials
+Returns material records and can filter by category.
+The Flask service runs on local port 5000. The static front end can be served on port 3000 with the project's npm script. A static
+page alone can use the smaller browser fallback; the full TF-IDF ranker and Gemini explanation need Flask running.
+The active API checks storage type and travel mode and limits water/fat to 0-100, acidity to 0-14, storage temperature to -30-45
+C, humidity to 0-100, batch size to 0.1-1,000,000 kg, travel to 0-2,000 hours, and freshness goal to 1-3,650 days. The active app
+does not add login or per-company API permissions. The local debug setting and broad browser access are suitable for a
+prototype, not an internet-facing production service.
+7. Method and important calculations
+Recommendation method
+ •  Read and clean the product and material CSV rows; find the chosen product by exact name or a matching name fragment.
+ •  Use known food values, then replace values the user entered directly.
+ •  Estimate needed air, moisture, and carbon-dioxide ranges from breathing speed, water content, storage, and humidity.
+ •  Estimate handling strength from travel type, food group, storage, and batch size.
+ •  Build product and material text, make TF-IDF vectors, and calculate text similarity.
+ •  Log-scale and standardize material air/moisture ranges and compare each with the needed ranges.
+ •  Calculate a separate rule score for range overlap and preferences; blend 60% similarity with 40% rules.
+ •  Sort the materials and calculate pack layers and related estimates for the top choices.
+ 
+7
+
+--- PAGE 8 ---
+How the other estimates are made
+ Output
+Simple description of the code's current method
+Material score
+60% similarity score plus 40% rule score; similarity is 70% text and 30% numeric air/moisture fit.
+Thickness
+Begin near the material range midpoint; move thicker for high puncture needs, longer goals, and some road/sea travel.
+Freshness
+Use a product table value where available; apply fixed multipliers for match, gas filling, temperature difference, and travel
+over 48 hours.
+Film cost
+Assume at least 1 m² or otherwise 0.08 m²/kg; multiply by a fixed price tier and thickness relative to 40 µm.
+Environmental score
+Start at 20; add points for recycled/compostable labels and some categories, subtract for laminate/metallized categories,
+then limit to 0–100.
+Gas mix
+Choose preset oxygen/carbon dioxide/nitrogen shares from product group, storage, and breathing speed.
+Pack calculator
+Estimate area from pack shape and dimensions with a fixed material allowance; estimate weight with fixed density.
+8. Strengths, limits, and safe use
+What works well
+ •  Combines text matching with packaging measurements, so it is more flexible than matching only a food name.
+ •  The backend shortlist works without a Gemini key, which keeps a basic ranking available when the cloud service is
+ unavailable.
+•  Gemini has a narrow job: explain the existing first choice, not secretly make a new ranked list.
+ •  Product, storage, travel, budget, greener options, and comparisons are gathered in one interface.
+ •  CSV files and common tools keep the prototype relatively easy to run and understand.
+ 
+What still needs care
+ •  There is no outcome-based training data. The ranker has not been measured against expert decisions or real pack trials.
+ •  The catalogues contain 20 packaging rows and 53 food rows. Missing or weak descriptions can produce weak matches.
+ •  The fit score is not a probability. Freshness, cost, environmental, and mechanical results use simplified rules and
+ assumptions.
+•  The CSV files lack full row-by-row citations and an automated update process.
+ •  Custom lists and saved history are local to one browser. The backend ranker does not yet share custom material entries.
+ •  The company switch is a label and history filter, not secure sign-in or company separation.
+ •  The Flask app is configured for local development, has no user login or company-based API permissions, and should not be
+ exposed directly to the public internet.
+•  Batch verification is a local lookup. Its matched label is not proof of authenticity, quality, or food safety.
+ •  The public QR image service receives text that includes the batch code, product, material short name, and time.
+ •  If the backend fails, the browser uses a smaller rule scorer. That fallback is less capable than the scikit-learn ranker and
+ does not call Gemini.
+•  Dashboard headline figures are demonstration or formula-based values, not measured food waste avoided or proven
+ freshness gains.
+Safe use Use the output to make a shortlist and prepare questions for a packaging specialist or supplier. Confirm material
+specifications, food safety, sealing, gas levels, shelf life, and cost with proper tests and current supplier information.
+8
+
+--- PAGE 9 ---
+9. Future scope
+The following improvements add real value while keeping the first steps practical:
+ Priority
+Feature
+How to build it
+Benefit
+1
+Record trial results
+After a pack test, save measured freshness, seal issues, damage,
+chosen material, and original inputs.
+Creates real examples for learning and
+checking.
+2
+Train and test a
+ranking model
+Once enough reviewed examples exist, train a small scikit-learn
+ranker; keep a separate test set and compare with experts and the
+current ranker.
+Shows whether AI actually improves
+choices.
+3
+Shared accounts and
+database
+Add sign-in, company permissions, and a small SQL database;
+move history and custom lists from browser to server.
+Supports several staff, devices, backups,
+and company separation.
+4
+Sources and data
+updates
+Record supplier/source, test method, conditions, and review date
+for each material measurement.
+Makes results easier to check and keeps
+data current.
+5
+Better freshness
+estimates
+Collect repeated test results for product, pack, seal, temperature,
+humidity, and gas; validate a simple prediction model on held-out
+tests.
+Grounds freshness estimates in measured
+outcomes.
+6
+Show reasons for
+each rank
+Display which input helped or hurt every candidate and where
+each data value came from.
+Makes the ranking easier to trust and
+correct.
+7
+Reliable traceability
+Save signed records on a server, check codes against them, and
+draw QR images locally or with an approved private service.
+Makes codes more useful for audits and
+supply chains.
+8
+Real environmental
+comparison
+Include pack weight, recycled content, local recycling access,
+transport, and food-loss effects using a reviewed method.
+Goes beyond simple recycling label points.
+9
+Production readiness
+Use authentication, HTTPS, protected secrets, monitoring,
+backups, rate limits, pinned package versions, and automated
+checks.
+Makes the app safer and more reliable for
+real users.
+A sensible order
+ •  First, label estimates clearly and replace demonstration dashboard figures with real statistics or remove them.
+ •  Next, move custom data and saved plans into a shared database with sign-in and company permissions.
+ •  Then, collect reviewed results from real packaging trials.
+ •  After enough examples exist, train a small model and compare it fairly with the current ranker.
+ •  Use measured outcomes before making stronger freshness or production claims.
+ 
+9
+
+--- PAGE 10 ---
+10. Simple glossary
+ Word
+Meaning
+AI
+Software that finds patterns or creates language to help with a task.
+Machine learning
+AI that compares examples or learns patterns. Here it compares text and measurements but does not learn from trial
+outcomes.
+TF-IDF
+A way to give more weight to useful words and less weight to common words when comparing descriptions.
+Cosine similarity
+A score for how closely two word or number patterns point in the same direction.
+Gemini
+Google's hosted language AI; here it can explain a locally ranked choice.
+OTR
+Oxygen transmission rate: how quickly oxygen passes through packaging material.
+WVTR
+Water-vapor transmission rate: how quickly moisture passes through packaging material.
+CO2 transmission
+How quickly carbon dioxide passes through packaging material.
+MAP
+Modified atmosphere packaging: replacing some air in a sealed pack with a chosen gas mix.
+Barrier
+How strongly material slows air, moisture, light, or another substance from passing through.
+CSV
+A simple table file that can be opened in spreadsheet software.
+API
+A way for the web screen and Python service to exchange information.
+Local storage
+Small data saved in one browser on one device instead of in a shared online database.
+Model training
+Showing a model examples with known answers so it can learn patterns. This project does not train on packaging trial
+results.
+11. Project files reviewed
+This report describes the current project files:
+ •  app/frontend/index.html — page structure, navigation, forms, dialogs, and result panels.
+ •  app/frontend/app.js — browser behavior, API requests, explanations, charts, local history, calculators, material comparison,
+ QR request, and offline fallback.
+•  app/frontend/styles.css — page layout, colors, responsive behavior, animations, and print rules.
+ •  app/backend/app.py — Flask routes, input checks, and the active local ranking plus optional Gemini review path.
+ •  app/backend/recommend.py — CSV loading, TF-IDF and numeric similarity, rule scores, pack structure, estimates, and
+ trace code.
+•  app/backend/ai_engine.py — Gemini explanation helper and older full-Gemini code not connected to the active Flask route.
+ •  app/backend/data/commodity_data.csv — 53 food records.
+ •  app/backend/data/packaging_materials.csv — 20 packaging records.
+ •  README.md and app/README.md — setup directions and the project's named background sources.
+ 
+Project outcome Smart Pack AI is a useful starting point for packaging comparisons. Its strongest next step is to collect
+reviewed trial results, separate measured facts from estimates, and test whether training on those results improves the
+current local ranker.
+10

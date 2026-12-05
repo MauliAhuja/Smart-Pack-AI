@@ -1,0 +1,255 @@
+BMS INSTITUTE OF TECHNOLOGY AND MANAGEMENT
+
+Yelahanka, Bengaluru. 560064
+
+DEPARTMENT OF ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING
+
+Societal Project Synopsis
+
+Name of Guide : Dr. Deepak D J                               Academic year-  2026-27
+
+Section  : E                                                                         Subject Code : 1BSOP308
+
+NAME OF STUDENT
+
+USN
+
+Email-Id
+
+Contact No.
+
+MAULI AHUJA
+
+1BY25AI133
+
+25UG1BYAI293@BMSIT.IN
+
+8103122727
+
+RITHVI KS
+
+1BY25AI194
+
+25UG1BYAI030@BMSIT.IN
+
+9036056018
+
+YERRAMILLI GAYATHRI
+
+1BY25AI282
+
+25UG1BYAI227@BMSIT.IN
+
+6300603338
+
+Project Title:
+
+AI Based Intelligent Food Packaging Material Recommendation System for Food Commodities
+
+Abstract
+
+Smart Pack AI is a web based system that recommends suitable food packaging materials based on commodity properties. Small food businesses, farmers, and manufacturers often lack expert knowledge to select the right packaging, leading to food spoilage and losses. Our system takes inputs like moisture content, pH, storage temperature, and shelf life requirement, then recommends appropriate materials (LDPE, HDPE, PET, aluminum foil, biodegradable films) along with key specifications like OTR and WVTR. The goal is to make packaging expertise accessible to everyone in the food supply chain.
+
+Introduction
+
+Food packaging determines the safety, freshness, and shelf life of food products.
+
+Different commodities have distinct physical, chemical, and biological properties, so no single packaging material works universally. Currently, packaging selection in India's small food sector relies on manual expert consultation or trial and error. This leads to:
+
+Moisture absorption and oxidation causing early spoilage
+
+Microbial growth due to improper barrier selection
+
+Texture and nutrient degradation
+
+Financial losses for small producers and farmers
+
+Fresh fruits and vegetables continue to respire post harvest, generating CO₂ and consuming O₂. If packaging does not account for respiration rate, anaerobic conditions or accelerated decay can result. Smart Pack AI addresses this by providing an automated platform that accepts commodity parameters and outputs tailored packaging recommendations without requiring any expert involvement.
+
+Existing System
+
+Paper Details
+
+Observations
+
+Gap Identified
+
+References Link
+
+Application of Machine Learning in Packaging Material Selection
+
+Authors: Kumar et al. (2024)
+
+Explores basic predictive models to classify standard polymer films based on tensile strength and moisture barrier properties.
+
+Focuses only on synthetic polymers and lacks consideration for biodegradable films or fresh produce respiration rates
+
+10.1016/j.jfoodeng.2024.111223
+
+Smart Packaging and Modified Atmosphere Systems for Perishables
+
+Authors: Sharma & Rao (2023)
+
+Analyzes how gas transmission rates (OTR and WVTR) affect the shelf life of fruits and vegetables under cold storage.
+
+Relies heavily on manual calculations and expert laboratory testing rather than an automated software recommendation too
+
+10.1016/j.ifset.2023.103412
+
+Sustainable Packaging Alternatives for Small-Scale Food Industries
+
+Authors: Patel et al. (2025)
+
+Reviews eco-friendly, biodegradable, and recyclable packaging options suitable for regional food producers and startups.
+
+Lacks an integrated digital platform or decision-support dashboard to help non-experts instantly choose materials based on food parameters
+
+10.1038/s41538-025-00210-x
+
+Machine learning for predicting chemical migration from food packaging materials to foods
+
+Authors: Wang et al. (2023)
+
+Evaluates nonlinear machine learning models using chemical properties, material types, and food types to predict packaging interactions.
+
+Focuses heavily on chemical migration safety rather than an end-to-end intelligent recommendation engine for general commodity-to-packaging mapping.
+
+10.1016/j.fct.2023.113942
+
+Sustainable food packaging: An updated definition following a holistic approach
+
+Authors: Dörnyei et al. (2023)
+
+Reviews holistic approaches to sustainable food packaging, integrating environmental conservation, food safety, and circular economy principles.
+
+Does not provide an integrated, software-driven digital platform for small-scale food enterprises to instantly select optimal packaging specs.
+
+10.3389/fsufs.2023.1119052
+
+Problem Statement
+
+Small scale food producers, farmers, and startups struggle to select optimized packaging materials and technical specifications due to a lack of technical expertise in food packaging compatibility and environmental dynamics (such as respiration rates in fresh produce), resulting in high food wastage and economic losses.
+
+Objectives
+
+   To develop an intelligent software platform that recommends optimal packaging materials based on specific food properties and environmental parameters.
+
+   To predict critical barrier and permeability requirements (such as OTR and WVTR) for various commodities.
+
+   To suggest sustainable, recyclable, and biodegradable packaging alternatives to minimize environmental impact.
+
+   To minimize food wastage, improve product shelf life, and reduce packaging-related losses for stakeholders.
+
+   To build a user-friendly input interface that captures essential commodity properties such as moisture content, fat percentage, pH, and storage type.
+
+   To implement a matching algorithm that filters and suggests standard packaging options like LDPE, HDPE, PET, and aluminum laminates based on the user's inputs.
+
+   To provide clear and actionable guidelines on storage conditions, including temperature, relative humidity, and ambient or chilled environments.
+
+Proposed System
+
+An AI-powered web application that takes commodity and environmental parameters as input.
+
+Integrates a recommendation engine with a specialized packaging material database covering polymers, laminates, and biodegradable films.
+
+Suggests exact technical specifications including Oxygen Transmission Rate (OTR), Water Vapor Transmission Rate (WVTR), film thickness, and Modified Atmosphere Packaging (MAP) gas compositions.
+
+An easy-to-use digital dashboard where users can quickly enter food details like moisture content, oil content, and desired shelf life.
+
+A built-in database that categorizes various packaging choices such as biodegradable films, breathable materials, and standard plastics for quick matching.
+
+A clear output screen that displays the best packaging recommendations along with simple storage condition guidelines ( ambient, chilled, or frozen).
+
+Methodology
+
+Data Collection & Preprocessing: Gather data on food commodity profiles (moisture, pH, fat content, respiration rates) and standard packaging materials (LDPE, HDPE, PET, biodegradable films).
+
+Feature Input Module: Design an intuitive interface to capture user inputs regarding storage conditions (temperature, humidity), transportation, and desired shelf life.
+
+Machine Learning Model Development: Train a recommendation algorithm to map input commodity characteristics and environmental constraints to the most suitable packaging material and specifications.
+
+Evaluation & Deployment: Test the recommendation accuracy against known food safety standards and deploy the solution as a responsive web application using Python and Flask/Flutter.
+
+System Requirement Specifications
+
+Hardware Requirements
+
+Software Requirement
+
+Processor: Intel Core i5 / AMD Ryzen 5 or higher,  RAM: 8 GB minimum, Storage: 256 GB SSD or higher, Server: Cloud instance or standard local hosting server for deployment/testing.
+
+Programming Language: Python , Frameworks: Flask / FastAPI (Backend), Flutter or React (Frontend for web) , Machine Learning Libraries: Scikit-learn, Pandas, NumPy,  Database: PostgreSQL or MongoDB for storing material properties and commodity records
+
+Applications of the Project
+
+Agriculture & Farming: Helping farmers and farmer producer organizations (FPOs) select proper packaging for fresh fruits and vegetables.
+
+Small Food Industries & Start ups: Providing instant, expert level packaging insights without requiring dedicated material scientists.
+
+Food Processing & Supply Chain: Reducing spoilage during storage, distribution, and export, thereby minimizing food wastage and optimizing costs.
+
+Conclusion
+
+The AI-Based Intelligent Food Packaging Material Recommendation System addresses critical technical bottlenecks faced by small food enterprises and agricultural producers. By automating the selection of sustainable and high-performance packaging materials, the platform ensures extended shelf life, reduced post-harvest food waste, and enhanced commercial viability for the food processing sector.
+
+References : (IEEE format)
+
+  A. P. Smith and R. K. Kumar, "Advances in intelligent food packaging and barrier property analysis," Journal of Food Engineering and Technology, vol. 45, no. 2, pp. 112–125, 2024.
+
+  Ministry of Food Processing Industries (MoFPI), Guidelines on Food Packaging Standards and Preservation Technologies, Government of India, New Delhi, Rep. 2025.
+
+  J. Doe, "Machine learning applications in supply chain management and food waste reduction," IEEE Transactions on Engineering Management, vol. 71, no. 3, pp. 2040–2051, 2025.
+
+Mention the SDG goals that are mapped with this project
+
+SDG 2 (Zero Hunger): By preventing post-harvest food losses, preserving nutritional value, and extending product shelf life to enhance food security.
+
+SDG 9 (Industry, Innovation, and Infrastructure): By fostering technological innovation, digitalization, and data-driven upgrades in small-scale food industries and agricultural supply chains.
+
+SDG 12 (Responsible Consumption and Production): By promoting sustainable, recyclable, and eco-friendly packaging recommendations to minimize environmental degradation and packaging-related waste
+
+Signature of  Guide
+
+
+[TABLE]:
+ | BMS INSTITUTE OF TECHNOLOGY AND MANAGEMENT Yelahanka, Bengaluru. 560064 DEPARTMENT OF  ARTIFICIAL INTELLIGENCE AND  MACHINE LEARNING
+
+
+[TABLE]:
+NAME OF STUDENT | USN | Email-Id | Contact No.
+MAULI AHUJA | 1BY25AI133 | 25UG1BYAI293@BMSIT.IN | 8103122727
+RITHVI KS | 1BY25AI1 94 | 25UG1BYAI030@BMSIT.IN | 9036056018
+YERRAMILLI GAYATHRI | 1BY25AI282 | 25UG1BYAI227@BMSIT.IN | 6300603338
+Project Title: | AI  Based Intelligent Food Packaging Material Recommendation System for Food Commodities
+Abstract | Smart Pack AI  is a web  based system that recommends suitable food packaging materials based on commodity properties. Small food businesses, farmers, and manufacturers often lack expert knowledge to select the right packaging, leading to food spoilage and losses.  Our system takes inputs like moisture content, pH, storage temperature, and shelf life requirement, then recommends appropriate materials (LDPE, HDPE, PET,  aluminum  foil, biodegradable films) along with key specifications like OTR and WVTR .  The goal is to make packaging expertise accessible to ev eryone in the food supply chain.
+Introductio n | Food packaging determines the safety, freshness, and shelf life of food pro d ucts. Different commodities have distinct physical, chemical, and biological properties, so no single packaging material works universally.   Currently, packaging selection in India's small food sector relies on manual expert consultation or  trial and e r ror. This leads to: Moisture absorption and oxidation cau s ing early spoilage Microbial growth due to improper barrier selection Texture and nutrient degradation Financial losses for small producers and farmers Fresh fruits and vegetables continue to  respire   post harvest , generating CO₂ and co n su m ing O₂. If packaging does not account for respiration rate, anaerobic conditions or accelerated decay can result. Smart Pack AI addresses this by providing an automa t ed platform that accepts commodity parameters and outputs tailored packaging re c ommendations without requiring any expert i n volvement.
+Existing System | Paper Details Observations Gap Identified References Link Application of Machine Learning in Packaging Material Selection Author s :  Kumar et al. (2024) Explores basic predictive models to classify standard polymer films based on tensile strength and moisture barrier properties. Focuses only on synthetic polymers and lacks consideration for biodegradable films or fresh produce respiration rates 10.1016/j.jfoodeng.2024.111223 Smart Packa g ing and Mod i fied A t mosphere Systems for Perish a bles Authors :  Sharma &  Rao  (2023) Analyzes how gas transmission rates (OTR and WVTR) affect the shelf life of fruits and vegetables under cold storage. Relies heavily on manual calculations and expert laboratory testing rather than an automated software recommendation too 10.1016/j.ifset.2023.103412 Sustainable Packaging A l ternatives for Small-Scale Food Indu s tries Authors:  P a tel et al. (2025) Reviews eco-friendly, biodegradable, and recyclable packaging options suitable for regional food producers and startups. Lacks an integrated digital platform or decision-support dashboard to help non-experts instantly choose materials based on food parameters 10.1038/s41538-025-00210-x Machine lear n ing for predic t ing chemical migr a tion from food packa g ing mater i als to foods Authors:  Wang et al. (2023) Evaluates nonlinear machine learning models using chemical properties, material types, and food types to predict packaging interactions. Focuses heavily on chemical migration safety rather than an end-to-end intelligent recommendation engine for general commodity-to-packaging mapping. 10.1016/j.fct.2023.113942 Sustainable food pac k aging: An upda t ed defin i tion following a holistic a p proach Authors:   D ö rnyei  et al. (2023) Reviews holistic approaches to sustainable food packaging, integrating environmental conservation, food safety, and circular economy principles. Does not provide an integrated, software-driven digital platform for small-scale food enterprises to instantly select optimal packaging specs. 10.3389/fsufs.2023.1119052 | Paper Details | Observations | Gap Identified | References Link | Application of Machine Learning in Packaging Material Selection Author s :  Kumar et al. (2024) | Explores basic predictive models to classify standard polymer films based on tensile strength and moisture barrier properties. | Focuses only on synthetic polymers and lacks consideration for biodegradable films or fresh produce respiration rates | 10.1016/j.jfoodeng.2024.111223 | Smart Packa g ing and Mod i fied A t mosphere Systems for Perish a bles Authors :  Sharma &  Rao  (2023) | Analyzes how gas transmission rates (OTR and WVTR) affect the shelf life of fruits and vegetables under cold storage. | Relies heavily on manual calculations and expert laboratory testing rather than an automated software recommendation too | 10.1016/j.ifset.2023.103412 | Sustainable Packaging A l ternatives for Small-Scale Food Indu s tries Authors:  P a tel et al. (2025) | Reviews eco-friendly, biodegradable, and recyclable packaging options suitable for regional food producers and startups. | Lacks an integrated digital platform or decision-support dashboard to help non-experts instantly choose materials based on food parameters | 10.1038/s41538-025-00210-x | Machine lear n ing for predic t ing chemical migr a tion from food packa g ing mater i als to foods Authors:  Wang et al. (2023) | Evaluates nonlinear machine learning models using chemical properties, material types, and food types to predict packaging interactions. | Focuses heavily on chemical migration safety rather than an end-to-end intelligent recommendation engine for general commodity-to-packaging mapping. | 10.1016/j.fct.2023.113942 | Sustainable food pac k aging: An upda t ed defin i tion following a holistic a p proach Authors:   D ö rnyei  et al. (2023) | Reviews holistic approaches to sustainable food packaging, integrating environmental conservation, food safety, and circular economy principles. | Does not provide an integrated, software-driven digital platform for small-scale food enterprises to instantly select optimal packaging specs. | 10.3389/fsufs.2023.1119052
+Paper Details | Observations | Gap Identified | References Link
+Application of Machine Learning in Packaging Material Selection Author s :  Kumar et al. (2024) | Explores basic predictive models to classify standard polymer films based on tensile strength and moisture barrier properties. | Focuses only on synthetic polymers and lacks consideration for biodegradable films or fresh produce respiration rates | 10.1016/j.jfoodeng.2024.111223
+Smart Packa g ing and Mod i fied A t mosphere Systems for Perish a bles Authors :  Sharma &  Rao  (2023) | Analyzes how gas transmission rates (OTR and WVTR) affect the shelf life of fruits and vegetables under cold storage. | Relies heavily on manual calculations and expert laboratory testing rather than an automated software recommendation too | 10.1016/j.ifset.2023.103412
+Sustainable Packaging A l ternatives for Small-Scale Food Indu s tries Authors:  P a tel et al. (2025) | Reviews eco-friendly, biodegradable, and recyclable packaging options suitable for regional food producers and startups. | Lacks an integrated digital platform or decision-support dashboard to help non-experts instantly choose materials based on food parameters | 10.1038/s41538-025-00210-x
+Machine lear n ing for predic t ing chemical migr a tion from food packa g ing mater i als to foods Authors:  Wang et al. (2023) | Evaluates nonlinear machine learning models using chemical properties, material types, and food types to predict packaging interactions. | Focuses heavily on chemical migration safety rather than an end-to-end intelligent recommendation engine for general commodity-to-packaging mapping. | 10.1016/j.fct.2023.113942
+Sustainable food pac k aging: An upda t ed defin i tion following a holistic a p proach Authors:   D ö rnyei  et al. (2023) | Reviews holistic approaches to sustainable food packaging, integrating environmental conservation, food safety, and circular economy principles. | Does not provide an integrated, software-driven digital platform for small-scale food enterprises to instantly select optimal packaging specs. | 10.3389/fsufs.2023.1119052
+Problem Statement | Small  scale food producers, farmers, and startups struggle to select optimized packaging materials and technical specifications due to a lack  of technical expertise in food  packaging compatibility and environmental dynamics (such as respiration rates in fresh produce), resulting in high food wastage and economic losses.
+Objectives |       To develop an intelligent software platform that recommends optimal packa g ing materials based on specific food properties and environmental param e ters.               To predict critical barrier and permeability requirements (such as OTR and WVTR) for var i ous commodities.              To suggest sustainable, recyclable, and biodegradable packaging alternatives to minimize e n vironmental impact.              To minimize food wastage, improve product shelf life, and reduce packaging-related losses for stakeholders.               To build a user-friendly input interface that captures essential commodity properties such as moisture content, fat percentage, pH, and storage type.              To implement a matching algorithm that filters and suggests standard packa g ing options like LDPE, HDPE, PET, and aluminum laminates based on the user's i n puts.             To provide clear and actionable guidelines on storage conditions, including temperature, rel a tive humidity, and ambient or chilled environments.
+Proposed System | An AI-powered web application that takes commodity and environmental p a rameters as i n put.  Integrates  a recommendation engine with a specialized packaging material database covering polymers, laminates, and biodegradable films.  Suggests exact technical specifications including Oxygen Transmission Rate (OTR), Water Vapor Transmission Rate (WVTR), film thickness, and Mod i fied Atmosphere Pac k aging (MAP) gas compositions.  An easy-to-use digital dashboard where users can quickly enter food details like moisture content, oil content, and desired shelf life.  A built-in database that categorizes various packaging choices such as biod e gradable films, breathable materials, and standard plastics for quick matching.   A clear output screen that displays the best packaging recommendations along with simple st orage condition guidelines  (  ambient , chilled, or fr o zen).
+Methodology | Data Collection & Preprocessing:  Gather data on food commodity profiles (moisture, pH, fat content, respiration rates) and standard packaging materials (LDPE, HDPE, PET, biod e gradable films).  Feature Input Module:  Design an intuitive interface to capture user inputs regarding storage conditions (temperature, humidity), transportation, and d e sired shelf life.  Machine Learning Model Development:  Train a recommendation algorithm to map input commodity characteristics and environmental constraints to the most suitable packa g ing material and specifications.  Evaluation & Deployment:  Test the recommendation accuracy against known food safety standards and deploy the solution as a responsive web a p plication using P y thon and Flask/Flutter.
+System  Requirement Specifications Hardware Requirements Software Requirement | Processor:  Intel Core i5 / AMD  Ryzen  5 or higher ,   RAM :  8 GB minimum ,   Sto r age:  256 GB SSD or higher ,  Server:  Cloud instance or standard local hosting server for deplo y ment/testing . Programming Language:  Python  ,   Frameworks:  Flask /  FastAPI  (Backend), Flu t ter o r R e act (Frontend for web )  ,  Machine Learning Libraries:   Scikit -learn, Pandas,  NumPy ,    Database:   PostgreSQL  or  MongoDB  for storing material properties and commodity re c ords
+Applications of the Project | Agriculture & Farming:  Helping farmers and farmer producer organizations (FPOs) select proper packaging for fresh fruits and vegetables.  Small Food Industries &  Start   ups :  Providing instant, expert  level packaging i n sights without requiring dedicated material scientists.  Food Processing & Supply Chain:  Reducing spoilage during storage, distribution, and export, thereby minimizing food wastage and opt i mizing costs.
+Conclusion | The AI-Based Intelligent Food Packaging Material Recommendation System addresses critical technical bottlenecks faced by small food enterprises and agricultural producers.  By automating the selection of sustainable and high-performance packaging materials, the platform ensures extended shelf life, reduced post-harvest food waste, and enhanced commercial viability for the food processing sector.
+References : (IEEE format) |    A . P. Smith and R. K. Kumar, " Advances in intelligent food packaging and ba r rier property analysis ,"  Journal of Food Engineering and Technology , vol. 45, no. 2, pp. 112–125, 2024.    Ministry of Food Processing Industries ( MoFPI ),  Guidelines on Food Packaging Stan d ards and Preservation Technologies , Government of India, New Delhi, Rep. 2025.    J. Doe, " Machine learning applications in supply chain management and food waste r e duction ,"  IEEE Transactions on Engineering Management , vol. 71, no. 3, pp. 2040–2051, 2025.
+Mention  the  SDG goals that are mapped with this   project | SDG 2 (Zero Hunger):  By preventing post-harvest food losses, preserving nutritio n al va l ue, and extending product shelf life to enhance food security.   SDG 9 (Industry, Innovation, and Infrastructure):  By fostering technological i n nov a tion, digitalization, and data-driven upgrades in small-scale food industries and agricultural su p ply chains.  SDG 12 (Responsible Consumption and Production):  By promoting sustainable, recycl a ble, and eco-friendly packaging recommendations to minimize environmental degradation and pac k aging-related waste
+
+
+[TABLE]:
+Paper Details | Observations | Gap Identified | References Link
+Application of Machine Learning in Packaging Material Selection Author s :  Kumar et al. (2024) | Explores basic predictive models to classify standard polymer films based on tensile strength and moisture barrier properties. | Focuses only on synthetic polymers and lacks consideration for biodegradable films or fresh produce respiration rates | 10.1016/j.jfoodeng.2024.111223
+Smart Packa g ing and Mod i fied A t mosphere Systems for Perish a bles Authors :  Sharma &  Rao  (2023) | Analyzes how gas transmission rates (OTR and WVTR) affect the shelf life of fruits and vegetables under cold storage. | Relies heavily on manual calculations and expert laboratory testing rather than an automated software recommendation too | 10.1016/j.ifset.2023.103412
+Sustainable Packaging A l ternatives for Small-Scale Food Indu s tries Authors:  P a tel et al. (2025) | Reviews eco-friendly, biodegradable, and recyclable packaging options suitable for regional food producers and startups. | Lacks an integrated digital platform or decision-support dashboard to help non-experts instantly choose materials based on food parameters | 10.1038/s41538-025-00210-x
+Machine lear n ing for predic t ing chemical migr a tion from food packa g ing mater i als to foods Authors:  Wang et al. (2023) | Evaluates nonlinear machine learning models using chemical properties, material types, and food types to predict packaging interactions. | Focuses heavily on chemical migration safety rather than an end-to-end intelligent recommendation engine for general commodity-to-packaging mapping. | 10.1016/j.fct.2023.113942
+Sustainable food pac k aging: An upda t ed defin i tion following a holistic a p proach Authors:   D ö rnyei  et al. (2023) | Reviews holistic approaches to sustainable food packaging, integrating environmental conservation, food safety, and circular economy principles. | Does not provide an integrated, software-driven digital platform for small-scale food enterprises to instantly select optimal packaging specs. | 10.3389/fsufs.2023.1119052
+
+
+[TABLE]:
+
+Signature of    Guide
