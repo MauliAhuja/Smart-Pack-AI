@@ -42,6 +42,33 @@ Frontend UI (app/frontend/index.html + app.js)
 
 ---
 
+## Tech Stack
+
+| Layer / Area | Technology Used | Purpose |
+|--------------|-----------------|---------|
+| **Frontend UI** | HTML5, CSS3, Vanilla JavaScript | Interactive dashboard, recommendation wizard, history, and comparisons |
+| **Frontend Dev Server** | Node.js / npm (`package.json`) | Serves the frontend locally during development |
+| **Backend API** | Python 3.12, Flask, Flask-CORS | REST API endpoints (`/api/recommend`, `/api/commodities`, `/api/materials`, `/api/health`) |
+| **Data Processing** | Pandas, NumPy | Loads CSV catalogs and computes numeric/engineering features |
+| **ML Ranking Model** | CatBoost (`CatBoostRanker` with `YetiRank`) | Ranks all 32 packaging materials for a given food and storage condition |
+| **Explainable AI (XAI)** | Native CatBoost SHAP (`ShapValues`) | Extracts the top 3 reasons driving each material's score |
+| **RAG & Text Retrieval** | scikit-learn (`TfidfVectorizer`, `cosine_similarity`) + Gemini `text-embedding-004` | Retrieves relevant FSSAI, FDA, ASTM, and UC Davis standards |
+| **LLM Review (Optional)** | Google Gemini (`google-generativeai`) | Turns ML rankings, SHAP drivers, and RAG citations into plain-English advice |
+| **Environment & Deps** | `python-dotenv`, `uv` / Python `.venv` | Manages API keys (`.env`) and isolated Python 3.12 dependencies |
+
+### Why & How Each Technology Is Used (Simple Explanation)
+
+* **HTML5, CSS3 & Vanilla JavaScript:** Used to build a fast, lightweight web interface with zero heavy framework overhead. It collects food and transport details from the user, calls the Flask API, and displays ranked packaging cards, charts, and saved reports.
+* **Flask & Flask-CORS:** Used as the backend web server because it is simple, fast, and connects directly to Python ML libraries. `Flask-CORS` allows the frontend to talk to the backend API safely on localhost.
+* **Pandas & NumPy:** Used to read the food (`100` items) and packaging (`32` materials) CSV files, clean missing values, and calculate barrier-fit and spoilage features in milliseconds.
+* **CatBoost (`CatBoostRanker`):** Chosen because packaging selection is a **ranking problem** on structured tabular data (numbers + categories like storage type). Instead of simple if-else rules, CatBoost learns from 9,600 food-material pairs to rank the best 3 materials for any food.
+* **Native SHAP (`ShapValues`):** Used so the AI is not a "black box." For every recommendation, CatBoost calculates how much each factor (like oxygen barrier or moisture protection) helped or hurt the score.
+* **scikit-learn TF-IDF + Gemini Embeddings (Hybrid RAG):** Used to search our curated food-safety and engineering markdown docs (`knowledge_base/`). It finds the exact FSSAI, ASTM, or UC Davis rules for the selected food and material—and still works offline using TF-IDF if no API key is present.
+* **Google Gemini API (Optional):** Used *only* at the final step to explain the CatBoost shortlist and retrieved standards in everyday, non-technical language.
+* **`python-dotenv` & `.venv`:** Keeps the Gemini API key private in `.env` and isolates Python 3.12 + CatBoost packages cleanly.
+
+---
+
 ## Quick Start
 
 ### 1. Run the Flask Backend
